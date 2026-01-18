@@ -1,0 +1,21 @@
+{
+  "name": "stranger-audio-call",
+  "version": "1.0.0",
+  "description": "Production WebRTC stranger audio calling platform",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": ["webrtc", "audio", "calling", "stranger"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.6.1",
+    "redis": "^4.6.5",
+    "uuid": "^9.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3"
+  }
+}
