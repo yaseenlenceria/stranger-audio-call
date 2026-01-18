@@ -23,7 +23,10 @@ class StrangerCall {
 
     async loadIceServers() {
         try {
-            const response = await fetch('/api/ice-servers');
+            const serverUrl = import.meta.env.VITE_SOCKET_SERVER_URL || window.location.hostname === 'localhost'
+                ? 'http://localhost:3000'
+                : window.location.origin;
+            const response = await fetch(`${serverUrl}/api/ice-servers`);
             const data = await response.json();
             this.iceServers = data.iceServers;
             console.log('ICE servers loaded:', this.iceServers);
@@ -38,7 +41,16 @@ class StrangerCall {
     }
 
     connectSocket() {
-        this.socket = io();
+        // Connect to Socket.IO server - use environment variable or fallback to current origin
+        const serverUrl = import.meta.env.VITE_SOCKET_SERVER_URL || window.location.hostname === 'localhost'
+            ? 'http://localhost:3000'
+            : window.location.origin;
+        this.socket = io(serverUrl, {
+            transports: ['websocket', 'polling'],
+            reconnection: true,
+            reconnectionAttempts: 5,
+            reconnectionDelay: 1000
+        });
 
         this.socket.on('connect', () => {
             console.log('Connected to signaling server');
@@ -347,7 +359,10 @@ class StrangerCall {
 
     async updateStats() {
         try {
-            const response = await fetch('/health');
+            const serverUrl = import.meta.env.VITE_SOCKET_SERVER_URL || window.location.hostname === 'localhost'
+                ? 'http://localhost:3000'
+                : window.location.origin;
+            const response = await fetch(`${serverUrl}/health`);
             const data = await response.json();
 
             document.getElementById('onlineUsers').textContent = data.stats.connectedUsers;
